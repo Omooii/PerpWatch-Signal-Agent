@@ -9,6 +9,15 @@ opened, 3 still open. Live dashboard:
 https://omooii.github.io/PerpWatch-Dashboard/ — demo video:
 https://youtu.be/p_FmEi2oEUc — deploy details in `MAINNET-DEPLOY.md`.
 
+**Note for reviewers:** every figure in the submission (43 signals, 40 graded,
+mean Brier 0.2993, positions, P&L) is from HSK **mainnet (chain 177) only**.
+The testnet sections and DAY1–DAY3 docs below are the project's history —
+testnet was used 26–27 Nov before the mainnet deploy on 28 Nov, and no
+testnet numbers are claimed in the submission. The two contract addresses
+are identical on testnet (chain 133) and mainnet (chain 177) because both
+deploys came from the same wallet with the same nonces — check them on the
+mainnet explorer (hsk.blockscout.com) for the submission record.
+
 **Day 1 status (26 Nov 2026, historical):** contracts compile, 27/27 forge
 tests pass. Testnet deploy was blocked on tHSK at the time (see DAY1.md);
 the mainnet deploy above supersedes that. Nothing below is mocked.
@@ -73,4 +82,5 @@ the builder before the deploy.)
 ## Timeline
 
 See `BUILD-PLAN.md` and `../research.md` §9. Deadline: **Thu 3 Dec 2026,
-11:00 WIB**. Submit target: morning of 3 Dec (09:00 WIB).
+11:00 WIB**. **Submitted: Wed 2 Dec 2026 ~05:30 WIB — build
+https://dorahacks.io/build/52873 (Track AI Agent Trading).**
