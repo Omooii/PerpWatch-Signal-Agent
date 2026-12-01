@@ -1,0 +1,13 @@
+out/
+broadcast/
+cache/
+.env
+.env.*
+lib/
+agent/.venv/
+agent/__pycache__/
+agent/runs/
+agent/runs-mainnet/
+agent/grades/
+agent/state.json
+agent/state-mainnet.json

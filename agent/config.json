@@ -1,0 +1,70 @@
+{
+  "chain": {
+    "chain_id": 177,
+    "chain_id_testnet": 133,
+    "deploy_wallet": "0x0f9C24dF885e525586dC3290255847F16a467adA",
+    "deploy_wallet_note": "Task wallet (NOT the main wallet 0xDB80..., seed considered leaked). Balance was 0 HSK when checked live 25 Nov 2026 \u2014 needs ~5 HSK for gas before mainnet deploy.",
+    "explorer_mainnet": "https://hsk.blockscout.com",
+    "explorer_testnet": "https://testnet-explorer.hskchain.net",
+    "gas_price_gwei_measured_2026-11-25": 500,
+    "name": "HSK Chain mainnet",
+    "rpc_mainnet": "https://mainnet.hskchain.net",
+    "rpc_testnet": "https://testnet.hskchain.net"
+  },
+  "costs_measured_2026-11-25": {
+    "budget_requested_hsk": 5,
+    "budget_usd_about": 0.4,
+    "deploy_medium_vault_hsk": 0.66,
+    "deploy_small_contract_hsk": 0.2274,
+    "one_swap_hsk": 0.075,
+    "tatan_planned_buffer_hsk_usd": 15
+  },
+  "deadline_wib": "2026-12-03T11:00:00+07:00",
+  "hackathon": "HSK Chain Horizon (Seoul) \u2014 Track 1 AI Agent Trading",
+  "hskswap_verified_addresses": {
+    "factory": "0x972cA9D1662F5e029cD18327D29026532E84c742",
+    "note": "All addresses from research.md section 3 (Avow docs). Chainlink feeds on HSK Chain are read-whitelisted for contracts ('No access') \u2014 contracts CANNOT read Chainlink; the agent reads it off-chain as a seatbelt only. TWAP 5-min is the only on-chain oracle; WBTC pool cardinality is 1, so its TWAP is unreadable until someone raises it.",
+    "pool_fee_bps": 30,
+    "pool_usdt_wbtc": "0xd9EA2cE468957Ba49cCC38C4758Ed6ecD561449A",
+    "pool_usdt_weth": "0xb92b79ed6b370D5cFee2E14B1D0983C258304C16",
+    "pool_usdt_whsk": "0x4ff515761864e7838B0AdB8b5b2B8B7A068905dC",
+    "quoter_v2": "0x603f70466fDdbE3F238220B9a74FFF419a2BbFDD",
+    "swap_router_02": "0x2c16f75b95Cf1390c328aB70e2CEE7f4b80bD8F3",
+    "usdc_e": "0x054ed45810DbBAb8B27668922D110669c9D88D0a",
+    "usdt": "0xF1B50eD67A9e2CC94Ad3c477779E2d4cBfFf9029",
+    "wbtc": "0x6119CA49a79f5825C8B345F8d7aC36B272565b14",
+    "weth": "0xefd4bC9afD210517803f293ABABd701CaeeCdfd0",
+    "whsk": "0xB210D2120d57b758EE163cFfb43e73728c471Cf1"
+  },
+  "mandate_start": {
+    "cooldown_seconds": 300,
+    "live_swaps_allowed": false,
+    "max_daily_loss_usdt": 50,
+    "max_notional_usdt": 100,
+    "min_reward_risk_bps": 150
+  },
+  "mode_default": "paper trading \u2014 fills simulated at HSKSwap TWAP, recorded on-chain; NO live swaps without Tatang's explicit approval",
+  "project": "PerpWatch Signal Agent",
+  "signals": {
+    "grading": "Brier score on recorded signals, horizon set per signal",
+    "loop_seconds": 30,
+    "seatbelt": "Chainlink off-chain; reject trade if pool price deviates >3% from Chainlink or feed older than 26h",
+    "venues": [
+      "Hyperliquid public API (funding, open interest, liquidation clusters, top-trader positions \u2014 no key needed)",
+      "HSKSwap TWAP (on-chain observe())"
+    ]
+  },
+  "sources": [
+    "research.md (25 Nov 2026) \u2014 rules, costs, addresses, Avow precedent",
+    "https://dorahacks.io/hackathon/hskchainseoul/detail"
+  ],
+  "day2_live_findings_2026-11-27": {
+    "agent_loop": "agent/loop.py + agent/feeds.py; paper loop on testnet, 7 signals recorded, 2 paper fills open (ETH SHORT $25, BTC LONG $25); 27/27 forge tests pass",
+    "chainlink_offchain_reads_ok": "ETH/USD 166782000000 ($1667.82), BTC/USD 6026369268070 ($60263.69), HSK/USD 7922687 ($0.0792) via mainnet eth_call; feed ages at read: ETH ~2.4h, BTC ~22h, HSK ~14.7h (limit 26h)",
+    "hyperliquid": "HSK not listed (no HSK signal); ETH funding -0.0000028/8h, BTC -0.0000052/8h - near zero, so the signal uses the TWAP-vs-Chainlink spread, funding only +/-200 confidence",
+    "signal_rule": "cross-venue spread: TWAP vs Chainlink; SHORT if TWAP>ref else LONG; confidence 5500+min(gap,250)*10 +/-200 funding; target=ref, stop=entry +/-1%, notional $25; guards: Chainlink age<=26h, deviation<=3%, gap>=1% to fire, 300s global cooldown, $50/day loss cap, reward/risk>=1.5x",
+    "testnet_pools": "NONE - HSKSwap factory + all 3 pools return 0x code on chain 133, testnet explorer search empty. TWAP is read from live MAINNET pools (read-only eth_call); paper trades recorded on TESTNET contracts. Live data, not mocked.",
+    "twap_live_2026-11-27": "ETH TWAP $1694.48 (tick -201969) vs Chainlink $1667.82 (+159bps); BTC TWAP $59121.57 (tick 63825) vs $60263.69 (-189bps); HSK TWAP $0.079248 (tick -301677) vs $0.079226 (+2bps)",
+    "wbtc_cardinality_correction": "research said WBTC pool cardinality is 1 (TWAP unreadable) - observe([300,0]) WORKS now, cardinality >= 2; someone raised it since the research"
+  }
+}
