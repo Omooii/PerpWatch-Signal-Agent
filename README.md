@@ -1,9 +1,17 @@
 # PerpWatch Signal Agent — HSK Chain Horizon, Track 1 (AI Agent Trading)
 
-**Status Day 1 (26 Nov 2026):** contracts compile, 27/27 forge tests pass.
-Testnet deploy is **blocked on tHSK** — the task wallet holds 0 tHSK and both
-faucets need a browser step (see DAY1.md). Nothing is deployed, nothing is
-paid, nothing is submitted yet.
+**LIVE ON HSK MAINNET since 28 Nov 2026.** SignalRegistry
+`0x49C1205aEcDe88d2Cd0122e67C7681711776BC6b` / GuardedVault
+`0xA82A47aa05a4990755E971C810Ecbe18EDc95B66` (chain 177, block 30,751,453,
+deploy cost 0.944 HSK). As of the evening of 1 Dec 2026: 43 signals recorded
+on-chain, 40 graded (16 won, 24 lost), mean Brier 0.2993; 7 paper positions
+opened, 3 still open. Live dashboard:
+https://omooii.github.io/PerpWatch-Dashboard/ — demo video:
+https://youtu.be/p_FmEi2oEUc — deploy details in `MAINNET-DEPLOY.md`.
+
+**Day 1 status (26 Nov 2026, historical):** contracts compile, 27/27 forge
+tests pass. Testnet deploy was blocked on tHSK at the time (see DAY1.md);
+the mainnet deploy above supersedes that. Nothing below is mocked.
 
 ## Concept
 
@@ -49,8 +57,10 @@ Dry-run (26 Nov): SignalRegistry → `0x49C1205aEcDe88d2Cd0122e67C7681711776BC6b
 GuardedVault → `0xA82A47aa05a4990755E971C810Ecbe18EDc95B66`, est. total gas
 2,454,819 (~0.0049 tHSK at ~2 gwei). One 0.01 tHSK faucet claim covers it.
 
-**Mainnet deploy (chain 177) is a separate, later step** — only with Tatang's
-explicit approval for the ±5 HSK gas budget (~30 Nov per the timeline).
+**Mainnet deploy (chain 177) — DONE 28 Nov 2026**, see `MAINNET-DEPLOY.md`:
+both contracts live at the addresses above, deploy cost 0.944 HSK, receipts
+status 1, owner = the agent wallet. (The ±5 HSK gas budget was approved by
+the builder before the deploy.)
 
 ## Testnet
 
