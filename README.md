@@ -83,4 +83,4 @@ the builder before the deploy.)
 
 See `BUILD-PLAN.md` and `../research.md` §9. Deadline: **Thu 3 Dec 2026,
 11:00 WIB**. **Submitted: Wed 2 Dec 2026 ~05:30 WIB — build
-https://dorahacks.io/build/52873 (Track AI Agent Trading).**
+https://dorahacks.io/build/52873 (Track AI Agent Trading).** Winners announced Sun 6 Dec 2026.
